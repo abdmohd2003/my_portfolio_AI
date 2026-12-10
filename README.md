@@ -80,6 +80,32 @@ Notes:
 - GEMINI_MODEL is optional and defaults to `gemini-3.6-flash`.
 - Keep `.env.local` private and do not commit it.
 
+## Resume sync (private, not in GitHub)
+
+The site can read your resume PDF and use it for the About text, Skills, and Experience.
+The PDF and the extracted data stay outside the repository, so they never reach GitHub.
+
+1. Save your resume as `~/resume.pdf` (your home folder).
+2. Add `GEMINI_API_KEY` to `.env.local`.
+3. Run:
+
+```bash
+bun run resume:sync
+```
+
+To read a PDF from another place:
+
+```bash
+bun run resume:sync ~/Desktop/cv.pdf
+```
+
+The script sends the PDF to Gemini, gets back JSON with summary, skills, experience, and education, and writes it to `~/.portfolio_data.json`. The AI chat reads the same file.
+
+- The site uses this data when the file exists. When it is missing or empty, the site uses `src/content/portfolio.ts`.
+- `NEXT_PRIVATE_PORTFOLIO_PATH` changes the JSON path. `RESUME_PDF_PATH` changes the PDF path.
+- `*.pdf` and the `private/`, `resume/`, `resumes/` folders are ignored by git.
+- After a change, reload the page in development. A production build reads the file once, at build time.
+
 ## Production build
 
 ```bash

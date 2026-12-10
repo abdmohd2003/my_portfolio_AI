@@ -19,7 +19,7 @@ export const profileKnowledge = {
 
   ],
   availability: "Available for opportunities",
-  email: "abdullahmohammeddear@gmail.com",
+  email: "abdullah.muhd.dev29@gmail.com",
   technologies: [
     "React",
     "JavaScript",

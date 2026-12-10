@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -15,17 +12,18 @@ import {
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ChatWidget } from "@/components/chat/chat-widget";
-import dynamic from "next/dynamic";
-const EmailGenerator = dynamic(() => import("@/components/email/email-generator"), { ssr: false });
+import EmailGenerator from "@/components/email/email-generator";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { FadeIn } from "@/components/ui/fade-in";
 import { Rim } from "@/components/ui/rim";
 import { SectionShell } from "@/components/ui/section-shell";
 import { StatusDevice } from "@/components/y2k/status-device";
 import { Swooshes } from "@/components/y2k/swooshes";
 import { siteConfig } from "@/content/site";
 import { experienceItems, projectItems, skillGroups } from "@/content/portfolio";
+import { getResumeContent } from "@/lib/resume";
 
 const focusAreas = [
   { icon: Code2, title: "Frontend", text: "React, Next.js, TypeScript, and polished product interfaces." },
@@ -33,20 +31,22 @@ const focusAreas = [
   { icon: Cpu, title: "AI", text: "LLM-driven workflows, prompt design, and AI product development." },
 ];
 
-export default function Home() {
+const defaultSummary =
+  "I build modern, scalable web applications and AI-powered products that solve real business problems. My work focuses on building clean product experiences, strong backend architecture, and practical AI features that improve how software operates.";
+
+export default async function Home() {
+  const resume = await getResumeContent();
+  const aboutText = resume.summary ?? defaultSummary;
+  const skills = resume.skills.length > 0 ? resume.skills : skillGroups;
+  const experience = resume.experience.length > 0 ? resume.experience : experienceItems;
+
   return (
     <div className="min-h-screen">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Navbar />
 
         <main className="pb-16 pt-2">
-          <motion.section
-            id="home"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="y2k-panel scroll-mt-28"
-          >
+          <FadeIn id="home" className="y2k-panel scroll-mt-28">
             <Swooshes />
             <Rim label="portfolio.exe / home" className="relative" />
 
@@ -93,7 +93,7 @@ export default function Home() {
                 <StatusDevice />
               </div>
             </div>
-          </motion.section>
+          </FadeIn>
 
           <SectionShell
             id="about"
@@ -104,10 +104,7 @@ export default function Home() {
           >
             <div className="space-y-6">
               <Card className="p-6">
-                <p className="text-base leading-8 text-ink-soft">
-                  I build modern, scalable web applications and AI-powered products that solve real business problems.
-                  My work focuses on building clean product experiences, strong backend architecture, and practical AI features that improve how software operates.
-                </p>
+                <p className="text-base leading-8 text-ink-soft">{aboutText}</p>
               </Card>
 
               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -132,7 +129,7 @@ export default function Home() {
             className="mt-16 md:mt-20"
           >
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {skillGroups.map((group) => {
+              {skills.map((group) => {
                 // Groups with long items span two columns so chips don't wrap into ovals.
                 const hasLongItem = group.items.some((item) => item.length > 20);
                 return (
@@ -163,8 +160,8 @@ export default function Home() {
             className="mt-16 md:mt-20"
           >
             <div className="space-y-6">
-              {experienceItems.map((item) => (
-                <Card key={`${item.company}-${item.role}`} className="p-6">
+              {experience.map((item, index) => (
+                <Card key={`${item.company}-${item.role}-${index}`} className="p-6">
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div>
                       <p className="font-display text-xl font-bold text-ink">{item.role}</p>
@@ -176,30 +173,36 @@ export default function Home() {
 
                   <p className="mt-5 text-base leading-7 text-ink-soft">{item.description}</p>
 
-                  <div className="mt-5 grid gap-6 md:grid-cols-2">
-                    <div>
-                      <p className="mb-3 font-mono text-sm uppercase tracking-[0.14em] text-ink-soft">Achievements</p>
-                      <ul className="space-y-2 text-sm text-ink">
-                        {item.achievements.map((achievement) => (
-                          <li key={achievement} className="flex gap-2">
-                            <Star className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden="true" />
-                            <span>{achievement}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  {item.achievements.length > 0 || item.technologies.length > 0 ? (
+                    <div className="mt-5 grid gap-6 md:grid-cols-2">
+                      {item.achievements.length > 0 ? (
+                        <div>
+                          <p className="mb-3 font-mono text-sm uppercase tracking-[0.14em] text-ink-soft">Achievements</p>
+                          <ul className="space-y-2 text-sm text-ink">
+                            {item.achievements.map((achievement, achievementIndex) => (
+                              <li key={`${achievement}-${achievementIndex}`} className="flex gap-2">
+                                <Star className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden="true" />
+                                <span>{achievement}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
 
-                    <div>
-                      <p className="mb-3 font-mono text-sm uppercase tracking-[0.14em] text-ink-soft">Technologies</p>
-                      <div className="flex flex-wrap gap-2">
-                        {item.technologies.map((tech) => (
-                          <span key={tech} className="y2k-chip y2k-chip--blue">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      {item.technologies.length > 0 ? (
+                        <div>
+                          <p className="mb-3 font-mono text-sm uppercase tracking-[0.14em] text-ink-soft">Technologies</p>
+                          <div className="flex flex-wrap gap-2">
+                            {item.technologies.map((tech, techIndex) => (
+                              <span key={`${tech}-${techIndex}`} className="y2k-chip y2k-chip--blue">
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
-                  </div>
+                  ) : null}
                 </Card>
               ))}
             </div>

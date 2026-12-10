@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private resume data (never commit)
+*.pdf
+/private/
+/resume/
+/resumes/

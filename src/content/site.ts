@@ -7,7 +7,7 @@ export const siteConfig: SiteConfig = {
     positioning:
       "I build modern, scalable web applications and AI-powered products that solve real business problems.",
     availability: "Available for opportunities",
-    email: "abdullahmuhammeddear@gmail.com",
+    email: "abdullah.muhd.dev29@gmail.com",
   },
   navigation: ["About", "Skills", "Experience", "Projects", "Contact"],
   socialLinks: [

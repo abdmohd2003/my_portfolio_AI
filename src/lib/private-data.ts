@@ -8,7 +8,15 @@ export type PrivatePortfolio = {
   contact?: { phone?: string; email?: string; linkedin?: string; github?: string };
   summary?: string;
   skills?: Array<{ category: string; items: string[] }>;
-  experience?: Array<{ company?: string; role?: string; period?: string; location?: string; summary?: string }>;
+  experience?: Array<{
+    company?: string;
+    role?: string;
+    period?: string;
+    location?: string;
+    summary?: string;
+    achievements?: string[];
+    technologies?: string[];
+  }>;
   projects?: Array<{ title?: string; summary?: string; description?: string; tags?: string[]; url?: string }>;
   education?: string[];
   certifications?: string[];
