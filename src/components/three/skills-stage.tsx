@@ -11,6 +11,7 @@ import {
   useReducedMotion,
 } from "@/components/three/scene-hooks";
 import { skillGroups } from "@/content/portfolio";
+import { useTheme } from "@/components/theme/use-theme";
 
 const SkillsScene = dynamic(() => import("@/components/three/skills-scene"), { ssr: false });
 
@@ -48,6 +49,7 @@ export function SkillsStage() {
   const pageVisible = usePageVisible();
   const reduced = useReducedMotion();
   const compact = useCompactLayout();
+  const theme = useTheme();
 
   if (!webgl) {
     return null;
@@ -87,9 +89,11 @@ export function SkillsStage() {
         <span className="y2k-dither pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
         {mounted ? (
           <SkillsScene
+            key={theme}
             active={inView && pageVisible}
             reduced={reduced}
             compact={compact}
+            dark={theme === "dark"}
             onHover={setHovered}
           />
         ) : null}

@@ -20,6 +20,7 @@ type SkillsSceneProps = {
   active: boolean;
   reduced: boolean;
   compact: boolean;
+  dark: boolean;
   onHover: (label: string | null) => void;
 };
 
@@ -35,7 +36,8 @@ function seeded(seed: number) {
 const FIELD = { x: 6.2, y: 1.45, z: 1.4 };
 const COLUMNS = 12;
 const BADGE = 128;
-const INK = "#4c1d95";
+const INK_LIGHT = "#4c1d95";
+const INK_DARK = "#c4a7e7";
 
 /**
  * Free-floating field of brand marks. Only skills that have a logo are placed,
@@ -84,7 +86,7 @@ function buildField(): SkillNode[] {
 }
 
 /** Draws one brand mark on a transparent canvas. No disc, no ring. */
-function makeLogo(path: string) {
+function makeLogo(path: string, dark: boolean) {
   const canvas = document.createElement("canvas");
   canvas.width = BADGE;
   canvas.height = BADGE;
@@ -96,7 +98,7 @@ function makeLogo(path: string) {
   const scale = (BADGE * 0.9) / 24;
   ctx.translate((BADGE - 24 * scale) / 2, (BADGE - 24 * scale) / 2);
   ctx.scale(scale, scale);
-  ctx.fillStyle = INK;
+  ctx.fillStyle = dark ? INK_DARK : INK_LIGHT;
   ctx.fill(new Path2D(path));
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -109,19 +111,21 @@ function Node({
   node,
   active,
   reduced,
+  dark,
   onHover,
 }: {
   node: SkillNode;
   active: boolean;
   reduced: boolean;
+  dark: boolean;
   onHover: (label: string | null) => void;
 }) {
   const ref = useRef<THREE.Sprite>(null);
   const base = useMemo(() => new THREE.Vector3(...node.position), [node.position]);
   const texture = useMemo(() => {
     const path = SKILL_LOGOS[node.label];
-    return path ? makeLogo(path) : null;
-  }, [node.label]);
+    return path ? makeLogo(path, dark) : null;
+  }, [node.label, dark]);
 
   useEffect(() => () => texture?.dispose(), [texture]);
 
@@ -170,7 +174,7 @@ function Node({
   );
 }
 
-function FieldBody({ reduced, compact, onHover }: Omit<SkillsSceneProps, "active">) {
+function FieldBody({ reduced, compact, dark, onHover }: Omit<SkillsSceneProps, "active">) {
   const group = useRef<THREE.Group>(null);
   const nodes = useMemo(() => buildField(), []);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -204,6 +208,7 @@ function FieldBody({ reduced, compact, onHover }: Omit<SkillsSceneProps, "active
           node={node}
           active={hovered === index}
           reduced={reduced}
+          dark={dark}
           onHover={handleHover(index)}
         />
       ))}
@@ -211,7 +216,7 @@ function FieldBody({ reduced, compact, onHover }: Omit<SkillsSceneProps, "active
   );
 }
 
-export default function SkillsScene({ active, reduced, compact, onHover }: SkillsSceneProps) {
+export default function SkillsScene({ active, reduced, compact, dark, onHover }: SkillsSceneProps) {
   return (
     <Canvas
       aria-hidden="true"
@@ -221,7 +226,7 @@ export default function SkillsScene({ active, reduced, compact, onHover }: Skill
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0 }}
     >
-      <FieldBody reduced={reduced} compact={compact} onHover={onHover} />
+      <FieldBody reduced={reduced} compact={compact} dark={dark} onHover={onHover} />
     </Canvas>
   );
 }

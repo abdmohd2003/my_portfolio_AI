@@ -123,7 +123,7 @@ export default async function Home() {
 
               <div className="grid grid-cols-1 gap-px overflow-hidden border border-edge/45 bg-edge/35 md:grid-cols-3">
                 {focusAreas.map(({ icon: Icon, title, text }, index) => (
-                  <div key={title} className="bg-white/70 p-5">
+                  <div key={title} className="bg-surface/70 p-5">
                     <div className="flex items-center justify-between gap-3">
                       <span className="y2k-icon" aria-hidden="true">
                         <Icon className="h-5 w-5" />

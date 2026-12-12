@@ -10,10 +10,10 @@ export function Swooshes() {
     >
       <defs>
         <linearGradient id="y2k-sw-a" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.48" stopColor="#d6c5e2" />
-          <stop offset="0.52" stopColor="#ab8fbf" />
-          <stop offset="1" stopColor="#f3e8fa" />
+          <stop offset="0" stopColor="var(--swoosh-a0, #ffffff)" />
+          <stop offset="0.48" stopColor="var(--swoosh-a1, #d6c5e2)" />
+          <stop offset="0.52" stopColor="var(--swoosh-a2, #ab8fbf)" />
+          <stop offset="1" stopColor="var(--swoosh-a3, #f3e8fa)" />
         </linearGradient>
         <linearGradient id="y2k-sw-b" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#c084fc" stopOpacity="0" />

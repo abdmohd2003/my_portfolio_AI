@@ -5,6 +5,7 @@ import { AmbientStage } from "@/components/three/ambient-stage";
 import { KittenCompanion } from "@/components/kitten/kitten-companion";
 import { Dock } from "@/components/layout/dock";
 import { ChatWidget } from "@/components/chat/chat-widget";
+import { themeInitScript } from "@/components/theme/theme-preference";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -73,9 +74,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${orbitron.variable} ${exo2.variable} ${shareTechMono.variable} ${pixelify.variable} ${silkscreen.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ice font-sans text-ink">
+        {/* Applies the saved theme before paint, so there is no white flash. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+
         <BootScreen />
 
         {/* Fixed Y2K backdrop: WebGL depth field + glossy orbs */}

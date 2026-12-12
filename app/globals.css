@@ -15,6 +15,11 @@
   --led: #35f58f;
   --lcd-bg: #190a2b;
   --lcd-fg: #d8b4fe;
+  --surface: #ffffff;
+  --swoosh-a0: #ffffff;
+  --swoosh-a1: #d6c5e2;
+  --swoosh-a2: #ab8fbf;
+  --swoosh-a3: #f3e8fa;
 }
 
 @theme inline {
@@ -29,6 +34,7 @@
   --color-led: var(--led);
   --color-lcd-bg: var(--lcd-bg);
   --color-lcd-fg: var(--lcd-fg);
+  --color-surface: var(--surface);
 
   --font-display: var(--font-orbitron), "Eurostile", "Segoe UI", sans-serif;
   --font-sans: var(--font-exo), "Segoe UI", Arial, sans-serif;
@@ -1105,6 +1111,38 @@ img {
   outline-offset: 3px;
 }
 
+/* Section in view: quiet violet fill plus a small dot. */
+.y2k-dock__tile[data-active="true"] {
+  border-color: rgba(216, 180, 254, 0.5);
+  background: linear-gradient(180deg, rgba(192, 132, 252, 0.28), rgba(124, 58, 237, 0.2));
+  color: #ffffff;
+}
+
+.y2k-dock__tile[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #e9d5ff;
+  transform: translateX(-50%);
+}
+
+/* One icon per theme, so the tile is correct before hydration. */
+.y2k-theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .y2k-theme-sun {
+  display: none;
+}
+
+[data-theme="dark"] .y2k-theme-moon {
+  display: block;
+}
+
 .y2k-dock__icon {
   display: grid;
   place-items: center;
@@ -1156,15 +1194,27 @@ img {
 
 @media (max-width: 639px) {
   .y2k-dock {
-    --dock-size: 40px;
-    gap: 6px;
-    padding: 0.55rem 0.7rem;
-    height: calc(var(--dock-size) + 1.1rem);
+    --dock-size: 34px;
+    gap: 4px;
+    padding: 0.5rem 0.55rem;
+    height: calc(var(--dock-size) + 1rem);
   }
 
   .y2k-dock__icon {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Eight tiles plus dividers need every pixel on a phone. */
+  .y2k-dock__divider {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .y2k-dock {
+    --dock-size: 30px;
+    gap: 3px;
   }
 }
 
@@ -1172,6 +1222,13 @@ img {
   .y2k-dock__tile,
   .y2k-dock__label {
     transition: none;
+  }
+}
+
+/* No hover on touch, so a tapped label would stay stuck on screen. */
+@media (hover: none) {
+  .y2k-dock__label {
+    display: none;
   }
 }
 
@@ -1225,4 +1282,270 @@ img {
   .y2k-chip:hover {
     transform: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark theme                                                          */
+/* Same layout and gradients, with dark surfaces and a brighter violet. */
+/* ------------------------------------------------------------------ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ice: #14101d;
+  --chrome: #352a45;
+  --edge: #6f5c8a;
+  --ink: #f2ebfb;
+  --ink-soft: #c2b3d8;
+  --cobalt: #c084fc;
+  --cobalt-deep: #a855f7;
+  --aqua: #d8b4fe;
+  --lcd-bg: #100a19;
+  --lcd-fg: #e9d5ff;
+  --surface: #241a33;
+  --swoosh-a0: #3a2b52;
+  --swoosh-a1: #2c2040;
+  --swoosh-a2: #241a33;
+  --swoosh-a3: #1c1428;
+}
+
+html[data-theme="dark"] {
+  background: #0d0914;
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(180deg, #1a1324 0%, var(--ice) 45%, #0d0914 100%);
+}
+
+[data-theme="dark"] .y2k-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.02) 110px, rgba(255, 255, 255, 0) 111px),
+    linear-gradient(180deg, #241a33 0%, #1a1224 100%);
+  box-shadow:
+    0 0 0 3px #241a33,
+    0 0 0 7px #3b2b52,
+    0 22px 44px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .y2k-rim {
+  background: linear-gradient(180deg, #2f2340 0%, #2a1e3a 48%, #22182f 52%, #2b1f3b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .y2k-rim-bars > i:nth-child(4) {
+  background: #6f5c8a;
+}
+
+[data-theme="dark"] .y2k-card {
+  background: linear-gradient(180deg, #241a33 0%, #1b1326 100%);
+  border-color: #3d2f55;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .y2k-card-hover:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 24px rgba(124, 58, 237, 0.28);
+}
+
+[data-theme="dark"] .y2k-screen-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(145, 116, 166, 0.35);
+}
+
+[data-theme="dark"] .y2k-bar {
+  background: linear-gradient(180deg, #2b2039 0%, #261c33 48%, #1f1629 52%, #241a30 100%);
+  box-shadow:
+    0 0 0 2px #241a33,
+    0 0 0 5px #3b2b52,
+    0 12px 26px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .y2k-btn--chrome {
+  background: linear-gradient(180deg, #2b2039 0%, #261c33 48%, #1f1629 52%, #241a30 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .y2k-btn--flat {
+  color: #d8b4fe;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(145, 116, 166, 0.4);
+}
+
+[data-theme="dark"] .y2k-chip {
+  border-color: #4a3a63;
+  background: linear-gradient(180deg, #2a1f3a 0%, #231931 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="dark"] .y2k-chip--blue {
+  border-color: #7a55b3;
+  background: linear-gradient(180deg, #33204a 0%, #291a3a 100%);
+  color: #e9d5ff;
+}
+
+[data-theme="dark"] .y2k-field {
+  background: linear-gradient(180deg, #191120 0%, #221830 40%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px var(--edge),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .y2k-field::placeholder {
+  color: #a99bc0;
+}
+
+[data-theme="dark"] .y2k-screen {
+  background:
+    linear-gradient(rgba(192, 132, 252, 0.08) 1px, transparent 1px) 0 0 / 100% 24px,
+    linear-gradient(180deg, #1c1427 0%, #171020 100%);
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .y2k-bubble--bot {
+  border-color: #4a3a63;
+  background: linear-gradient(180deg, #2a1f3a 0%, #231931 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .y2k-card--flat {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(145, 116, 166, 0.35);
+}
+
+[data-theme="dark"] .y2k-tab {
+  border-color: rgba(145, 116, 166, 0.5);
+  background: #241a33;
+}
+
+[data-theme="dark"] .y2k-rule {
+  border-top-color: rgba(196, 167, 231, 0.3);
+}
+
+[data-theme="dark"] .y2k-dotgrid {
+  background-image: radial-gradient(rgba(196, 167, 231, 0.3) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .y2k-stage--map {
+  border-top-color: rgba(196, 167, 231, 0.25);
+  border-bottom-color: rgba(196, 167, 231, 0.25);
+}
+
+[data-theme="dark"] .y2k-chrome-text {
+  background-image: linear-gradient(180deg, #fbf6ff 0%, #e9d5ff 40%, #c084fc 49%, #a855f7 51%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 0 rgba(10, 4, 20, 0.9));
+}
+
+[data-theme="dark"] .y2k-lcd {
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px #2a1a4d,
+    0 0 0 2px #241a33,
+    0 0 0 3px #3b2b52;
+}
+
+[data-theme="dark"] .y2k-tilt__sheen {
+  background: radial-gradient(
+    240px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(216, 180, 254, 0.3),
+    rgba(124, 58, 237, 0.12) 42%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+[data-theme="dark"] .y2k-pixel-plate {
+  border-color: #4a3a63;
+  background: linear-gradient(180deg, #241a33 0%, #1b1326 100%);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .y2k-kitten-toggle {
+  border-color: var(--edge);
+  background: linear-gradient(180deg, #2b2039 0%, #22182f 100%);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .y2k-kitten-toggle[aria-pressed="false"] {
+  background: linear-gradient(180deg, #1f1629 0%, #191120 100%);
+  color: var(--ink-soft);
+}
+
+[data-theme="dark"] .y2k-marquee-list li::before {
+  color: var(--led);
+}
+
+/* Dark mode flips the dock to light glass, so it still stands apart. */
+[data-theme="dark"] .y2k-dock {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, rgba(250, 244, 255, 0.9), rgba(230, 218, 244, 0.94));
+  box-shadow:
+    0 18px 40px rgba(6, 3, 12, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .y2k-dock__tile {
+  border-color: rgba(124, 58, 237, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(232, 220, 245, 0.86));
+  color: #3b1e5c;
+}
+
+[data-theme="dark"] .y2k-dock__tile:hover {
+  border-color: rgba(124, 58, 237, 0.55);
+  background: linear-gradient(180deg, rgba(216, 180, 254, 0.9), rgba(168, 85, 247, 0.72));
+  color: #2a1046;
+}
+
+[data-theme="dark"] .y2k-dock__tile:focus-visible {
+  outline-color: #7c3aed;
+}
+
+[data-theme="dark"] .y2k-dock__tile[data-active="true"] {
+  border-color: rgba(124, 58, 237, 0.6);
+  background: linear-gradient(180deg, #a855f7, #7c3aed);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .y2k-dock__tile[data-active="true"]::after {
+  background: #ffffff;
+}
+
+[data-theme="dark"] .y2k-dock__label {
+  border-color: rgba(124, 58, 237, 0.35);
+  background: rgba(250, 245, 255, 0.97);
+  color: #2a1046;
+}
+
+[data-theme="dark"] .y2k-dock__divider {
+  background: rgba(59, 30, 92, 0.28);
+}
+
+/* ------------------------------------------------------------------ */
+/* Theme bloom: the new palette grows as a circle from the switch      */
+/* ------------------------------------------------------------------ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* The pixel cat paints live during a transition; hide it so it never doubles. */
+html[data-theme-switching] .y2k-oneko {
+  visibility: hidden;
 }
