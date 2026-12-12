@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bot, MessageCircle, SendHorizonal, X } from "lucide-react";
+import { MessageCircle, SendHorizontal, X } from "lucide-react";
+import { ChatOrb } from "@/components/three/chat-orb";
 
 type Message = {
   id: number;
@@ -23,7 +24,7 @@ export function ChatWidget() {
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // The navbar button dispatches this event to open the chat.
+  // The bottom dock dispatches this event to open the chat.
   useEffect(() => {
     const openChat = () => setIsOpen(true);
     window.addEventListener("open-ai-chat", openChat);
@@ -100,17 +101,19 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-24 right-4 z-50 sm:right-6 lg:bottom-6">
       {isOpen ? (
         <div className="y2k-panel w-[min(92vw,420px)]">
           <div className="y2k-rim justify-between !py-2">
             <div className="flex items-center gap-3">
-              <span className="y2k-icon !h-9 !w-9" aria-hidden="true">
-                <Bot className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="font-display text-sm font-bold normal-case tracking-wide text-ink">Ask Abdullah AI</p>
-                <p className="text-xs leading-4">Portfolio assistant</p>
+              <ChatOrb busy={isLoading} />
+              <div className="space-y-0.5">
+                <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ink">
+                  Ask Abdullah AI
+                </p>
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-edge">
+                  Portfolio assistant
+                </p>
               </div>
             </div>
             <button
@@ -133,10 +136,15 @@ export function ChatWidget() {
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`max-w-[85%] px-3.5 py-2 text-sm leading-6 ${
-                  message.role === "assistant" ? "y2k-bubble--bot" : "y2k-bubble--me ml-auto"
+                className={`max-w-[85%] px-3.5 py-3 text-sm leading-6 ${
+                  message.role === "assistant"
+                    ? "y2k-screen-card y2k-bubble--bot"
+                    : "y2k-bubble--me ml-auto"
                 }`}
               >
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-edge mb-2">
+                  {message.role === "assistant" ? "AI" : "You"}
+                </p>
                 {message.text}
               </div>
             ))}
@@ -155,7 +163,7 @@ export function ChatWidget() {
             ) : null}
           </div>
 
-          <form onSubmit={handleSubmit} className="border-t border-edge/50 p-3">
+          <form onSubmit={handleSubmit} className="border-t border-edge/40 p-3">
             <div className="flex gap-2">
               <input
                 ref={inputRef}
@@ -171,7 +179,7 @@ export function ChatWidget() {
                 className="y2k-btn y2k-btn--gel h-12 w-12 shrink-0"
                 aria-label="Send question"
               >
-                <SendHorizonal className="h-4 w-4" aria-hidden="true" />
+                <SendHorizontal className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </form>

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Exo_2, Orbitron, Share_Tech_Mono } from "next/font/google";
+import { Exo_2, Orbitron, Pixelify_Sans, Share_Tech_Mono, Silkscreen } from "next/font/google";
 import { BootScreen } from "@/components/y2k/boot-screen";
+import { AmbientStage } from "@/components/three/ambient-stage";
+import { KittenCompanion } from "@/components/kitten/kitten-companion";
+import { Dock } from "@/components/layout/dock";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -19,6 +23,20 @@ const shareTechMono = Share_Tech_Mono({
   variable: "--font-lcd",
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
+});
+
+// Pixel layer: soft pixel headings + blocky micro labels.
+const pixelify = Pixelify_Sans({
+  variable: "--font-pixel-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const silkscreen = Silkscreen({
+  variable: "--font-pixel-mono",
+  subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -55,20 +73,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${orbitron.variable} ${exo2.variable} ${shareTechMono.variable} h-full antialiased`}
+      className={`${orbitron.variable} ${exo2.variable} ${shareTechMono.variable} ${pixelify.variable} ${silkscreen.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ice font-sans text-ink">
         <BootScreen />
 
-        {/* Fixed Y2K backdrop: floating glossy orbs + perspective grid floor */}
+        {/* Fixed Y2K backdrop: WebGL depth field + glossy orbs */}
         <div className="y2k-bg" aria-hidden="true">
+          <AmbientStage />
           <span className="y2k-orb y2k-orb--1" />
           <span className="y2k-orb y2k-orb--2" />
           <span className="y2k-orb y2k-orb--3" />
-          <span className="y2k-grid" />
         </div>
 
         {children}
+
+        {/* Persistent pixel cat: own sprite layer, never captures pointers */}
+        <KittenCompanion />
+
+        {/* Site-wide bottom dock + assistant, so every page keeps navigation */}
+        <ChatWidget />
+        <Dock />
       </body>
     </html>
   );

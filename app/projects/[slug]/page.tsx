@@ -46,8 +46,10 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const projectIndex = projectItems.findIndex((item) => item.slug === project.slug) + 1;
+
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <main className="mx-auto max-w-5xl px-4 pb-28 pt-10 sm:px-6 lg:px-8 lg:pt-12">
       <Link href="/" className={buttonClasses({ variant: "secondary", size: "sm" })}>
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to home
@@ -57,20 +59,28 @@ export default async function ProjectDetailPage({
         <Rim label="Project case study" />
 
         <div className="p-6 md:p-10">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h1 className="font-display text-4xl font-black leading-[1.15] tracking-tight md:text-5xl">
+          <div className="border-t border-edge/45 pt-5">
+            <p className="y2k-kicker">
+              <span className="text-cobalt-deep">{String(projectIndex).padStart(2, "0")}</span>
+              <span aria-hidden="true"> / </span>
+              <span>case study</span>
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-black leading-[1.1] tracking-tight md:text-5xl">
               <span className="y2k-chrome-text">{project.title}</span>
             </h1>
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span key={tag} className="y2k-chip">
-                  {tag}
-                </span>
-              ))}
-            </div>
           </div>
 
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-soft">{project.description}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span key={tag} className="y2k-chip">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-6 max-w-3xl border-t border-edge/45 pt-6 text-lg leading-8 text-ink-soft">
+            {project.description}
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={project.githubUrl} className={buttonClasses({ size: "lg" })}>
@@ -85,33 +95,45 @@ export default async function ProjectDetailPage({
             ) : null}
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <section className="y2k-card p-6">
-              <h2 className="font-display text-xl font-bold text-ink">Problem</h2>
+          <div className="mt-10 grid gap-8 border-t border-edge/45 pt-6 md:grid-cols-2 md:gap-10">
+            <section>
+              <h2 className="flex items-baseline gap-3 font-display text-xl font-bold text-ink">
+                <span className="y2k-kicker">01</span>
+                Problem
+              </h2>
               <p className="mt-3 text-sm leading-7 text-ink-soft">{project.problem}</p>
             </section>
 
-            <section className="y2k-card p-6">
-              <h2 className="font-display text-xl font-bold text-ink">Solution</h2>
+            <section>
+              <h2 className="flex items-baseline gap-3 font-display text-xl font-bold text-ink">
+                <span className="y2k-kicker">02</span>
+                Solution
+              </h2>
               <p className="mt-3 text-sm leading-7 text-ink-soft">{project.solution}</p>
             </section>
           </div>
 
-          <section className="y2k-card mt-8 p-6">
-            <h2 className="font-display text-2xl font-bold text-ink">What it includes</h2>
-            <div className="mt-5 grid gap-3 md:grid-cols-2">
+          <section className="mt-8 border-t border-edge/45 pt-6">
+            <h2 className="flex items-baseline gap-3 font-display text-2xl font-bold text-ink">
+              <span className="y2k-kicker">03</span>
+              What it includes
+            </h2>
+            <ul className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
               {project.features.map((feature) => (
-                <div key={feature} className="flex items-start gap-3 rounded-xl bg-[#e8eff8] p-3 shadow-[inset_0_2px_4px_rgba(11,31,68,0.18)]">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cobalt" aria-hidden="true" />
-                  <span className="text-sm text-ink">{feature}</span>
-                </div>
+                <li key={feature} className="flex items-start gap-3 border-t border-edge/30 pt-3">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden="true" />
+                  <span className="text-sm leading-6 text-ink">{feature}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
-          <section className="y2k-card mt-8 p-6">
-            <h2 className="font-display text-2xl font-bold text-ink">Why it matters</h2>
-            <p className="mt-3 text-sm leading-7 text-ink-soft">
+          <section className="mt-8 border-t border-edge/45 pt-6">
+            <h2 className="flex items-baseline gap-3 font-display text-2xl font-bold text-ink">
+              <span className="y2k-kicker">04</span>
+              Why it matters
+            </h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-soft">
               This project reflects a product-first development approach: understanding the user problem, designing a clean experience,
               and building a stable foundation that can scale as requirements evolve.
             </p>

@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Sprite sheet never changes: skip the revalidation round trip.
+        source: "/oneko/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },

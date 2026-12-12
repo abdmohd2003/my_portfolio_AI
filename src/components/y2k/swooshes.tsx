@@ -11,14 +11,14 @@ export function Swooshes() {
       <defs>
         <linearGradient id="y2k-sw-a" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.48" stopColor="#c5d1e2" />
-          <stop offset="0.52" stopColor="#8fa2bf" />
-          <stop offset="1" stopColor="#e8f0fa" />
+          <stop offset="0.48" stopColor="#d6c5e2" />
+          <stop offset="0.52" stopColor="#ab8fbf" />
+          <stop offset="1" stopColor="#f3e8fa" />
         </linearGradient>
         <linearGradient id="y2k-sw-b" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#5fd0ff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#5fd0ff" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#1d63df" stopOpacity="0.2" />
+          <stop offset="0" stopColor="#c084fc" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#c084fc" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#7c3aed" stopOpacity="0.2" />
         </linearGradient>
       </defs>
       <path

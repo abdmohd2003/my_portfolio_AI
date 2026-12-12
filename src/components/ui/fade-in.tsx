@@ -1,7 +1,4 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
 
 type FadeInProps = {
   id?: string;
@@ -9,16 +6,11 @@ type FadeInProps = {
   children: ReactNode;
 };
 
+/** Hero wrapper with a short CSS entrance. The content is always in the HTML. */
 export function FadeIn({ id, className, children }: FadeInProps) {
   return (
-    <motion.section
-      id={id}
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45 }}
-      className={className}
-    >
+    <section id={id} className={["y2k-fade-in", className].join(" ")}>
       {children}
-    </motion.section>
+    </section>
   );
 }
