@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Exo_2, Orbitron, Pixelify_Sans, Share_Tech_Mono, Silkscreen } from "next/font/google";
 import { BootScreen } from "@/components/y2k/boot-screen";
 import { AmbientStage } from "@/components/three/ambient-stage";
@@ -42,6 +42,17 @@ const silkscreen = Silkscreen({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+// Tints the phone browser bar to match the page in each theme.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf4fd" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0914" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

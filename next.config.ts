@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Small saving on every response, and one less clue about the stack.
+  poweredByHeader: false,
   async headers() {
     return [
       {

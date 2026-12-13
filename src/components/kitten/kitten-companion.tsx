@@ -76,7 +76,8 @@ export function KittenCompanion() {
         className="y2k-kitten-toggle y2k-stepped fixed bottom-24 left-4 z-40 lg:bottom-6 lg:left-6"
       >
         <Cat className="h-4 w-4" aria-hidden="true" />
-        <span>{enabled ? "Kitten on" : "Kitten off"}</span>
+        {/* On a phone the text would cover page content, so only the icon shows. */}
+        <span className="hidden sm:inline">{enabled ? "Kitten on" : "Kitten off"}</span>
       </button>
     </>
   );

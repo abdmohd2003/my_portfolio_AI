@@ -1218,6 +1218,24 @@ img {
   }
 }
 
+/* Phone taps: the tile stays small, but its hit area reaches 44px. */
+@media (max-width: 639px) {
+  .y2k-dock__tile::before {
+    content: "";
+    position: absolute;
+    inset: -7px -3px;
+  }
+}
+
+/* Small phones: the availability badge must fit inside the panel. */
+@media (max-width: 400px) {
+  .y2k-chip--led {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .y2k-dock__tile,
   .y2k-dock__label {

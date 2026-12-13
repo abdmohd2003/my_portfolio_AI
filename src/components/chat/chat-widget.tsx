@@ -188,14 +188,13 @@ export function ChatWidget() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="y2k-btn y2k-btn--gel h-14 gap-3 pl-2 pr-5 text-xs"
+          className="y2k-btn y2k-btn--gel h-14 w-14 justify-center p-0 text-xs sm:w-auto sm:gap-3 sm:pl-2 sm:pr-5"
           aria-label="Open AI assistant"
         >
           <span className="y2k-logo-orb !h-10 !w-10" aria-hidden="true">
             <MessageCircle className="h-5 w-5" />
           </span>
           <span className="hidden sm:inline">Ask Abdullah AI</span>
-          <span className="sm:hidden">Ask AI</span>
         </button>
       )}
     </div>

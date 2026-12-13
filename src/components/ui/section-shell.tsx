@@ -33,7 +33,7 @@ export function SectionShell({
                 <span>{eyebrow}</span>
               </p>
             ) : null}
-            <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-ink md:text-[2rem]">
+            <h2 className="mt-3 font-display text-xl font-bold leading-tight tracking-tight text-ink sm:text-2xl md:text-[2rem]">
               {title}
             </h2>
           </div>
