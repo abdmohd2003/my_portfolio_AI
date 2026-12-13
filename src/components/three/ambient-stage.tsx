@@ -20,8 +20,7 @@ export function AmbientStage() {
   // Backdrop is decorative: it waits for idle so it never delays the hero.
   const ready = useIdleReady(1400);
 
-  // Phones keep the CSS orbs: a full 3D backdrop costs GPU time and battery there.
-  if (!webgl || !ready || compact) {
+  if (!webgl || !ready) {
     return null;
   }
 

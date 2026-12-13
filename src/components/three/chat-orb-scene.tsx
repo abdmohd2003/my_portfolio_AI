@@ -7,6 +7,8 @@ import * as THREE from "three";
 type ChatOrbSceneProps = {
   busy: boolean;
   reduced: boolean;
+  /** Phones get a smaller canvas and no anti-aliasing on the small avatar. */
+  compact?: boolean;
 };
 
 const orbVertex = /* glsl */ `
@@ -48,7 +50,7 @@ const orbFragment = /* glsl */ `
   }
 `;
 
-function Orb({ busy, reduced }: ChatOrbSceneProps) {
+function Orb({ busy, reduced, compact }: ChatOrbSceneProps) {
   const shell = useRef<THREE.Mesh>(null);
   const ring = useRef<THREE.Mesh>(null);
   const material = useMemo(
@@ -87,7 +89,7 @@ function Orb({ busy, reduced }: ChatOrbSceneProps) {
   return (
     <group scale={1.55}>
       <mesh ref={shell} material={material}>
-        <sphereGeometry args={[0.62, 32, 32]} />
+        <sphereGeometry args={[0.62, compact ? 24 : 32, compact ? 24 : 32]} />
       </mesh>
       <mesh ref={ring} rotation={[1.2, 0.3, 0]}>
         <torusGeometry args={[0.86, 0.018, 8, 64]} />
@@ -97,17 +99,17 @@ function Orb({ busy, reduced }: ChatOrbSceneProps) {
   );
 }
 
-export default function ChatOrbScene({ busy, reduced }: ChatOrbSceneProps) {
+export default function ChatOrbScene({ busy, reduced, compact = false }: ChatOrbSceneProps) {
   return (
     <Canvas
       aria-hidden="true"
-      dpr={[1, 2]}
+      dpr={compact ? [1, 1.5] : [1, 2]}
       frameloop={reduced ? "demand" : "always"}
       camera={{ position: [0, 0, 2.6], fov: 40 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+      gl={{ antialias: !compact, alpha: true, powerPreference: "low-power" }}
       style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
-      <Orb busy={busy} reduced={reduced} />
+      <Orb busy={busy} reduced={reduced} compact={compact} />
     </Canvas>
   );
 }

@@ -9,12 +9,12 @@ const ChatOrbScene = dynamic(() => import("@/components/three/chat-orb-scene"), 
 export function ChatOrb({ busy }: { busy: boolean }) {
   const webgl = useWebGL();
   const reduced = useReducedMotion();
-  // Phones use the flat gel disc, so the 3D engine never loads for a small avatar.
+  // A phone renders the same orb, at a lower pixel density.
   const compact = useCompactLayout();
 
   return (
     <span className="y2k-chat-orb" aria-hidden="true">
-      {webgl && !compact ? <ChatOrbScene busy={busy} reduced={reduced} /> : null}
+      {webgl ? <ChatOrbScene busy={busy} reduced={reduced} compact={compact} /> : null}
     </span>
   );
 }
