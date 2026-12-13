@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { projectItems } from "@/content/portfolio";
 import { buttonClasses } from "@/components/ui/button";
+import { InfoRows } from "@/components/ui/info-rows";
 import { Rim } from "@/components/ui/rim";
 
 export function generateStaticParams() {
@@ -70,19 +71,22 @@ export default async function ProjectDetailPage({
             </h1>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span key={tag} className="y2k-chip">
-                {tag}
-              </span>
-            ))}
-          </div>
+          <InfoRows
+            className="mt-6 max-w-3xl"
+            rows={[
+              { label: "Stack", value: project.tags.join("  ·  ") },
+              ...(project.liveUrl && project.liveUrl !== "#"
+                ? [{ label: "Live", value: <a href={project.liveUrl} className="text-cobalt-deep hover:underline">{project.liveUrl}</a> }]
+                : []),
+              { label: "Source", value: <a href={project.githubUrl} className="break-all text-cobalt-deep hover:underline">{project.githubUrl}</a> },
+            ]}
+          />
 
-          <p className="mt-6 max-w-3xl border-t border-edge/45 pt-6 text-lg leading-8 text-ink-soft">
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-soft">
             {project.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <a href={project.githubUrl} className={buttonClasses({ size: "lg" })}>
               GitHub
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

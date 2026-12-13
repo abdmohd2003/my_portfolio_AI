@@ -1,14 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  Code2,
-  Cpu,
-  Database,
-  Globe,
-  Mail,
-  Star,
-} from "lucide-react";
+import { ArrowRight, Code2, Cpu, Database } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
 import { HashScroll } from "@/components/layout/hash-scroll";
 import EmailGenerator from "@/components/email/email-generator";
@@ -16,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FadeIn } from "@/components/ui/fade-in";
+import { InfoRows } from "@/components/ui/info-rows";
 import { MagneticLink } from "@/components/ui/magnetic-link";
 import { Rim } from "@/components/ui/rim";
 import { SectionShell } from "@/components/ui/section-shell";
@@ -121,17 +113,15 @@ export default async function Home() {
                 <p className="max-w-3xl text-base leading-8 text-ink-soft md:text-[1.0625rem]">{aboutText}</p>
               </div>
 
-              <div className="grid grid-cols-1 gap-px overflow-hidden border border-edge/45 bg-edge/35 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
                 {focusAreas.map(({ icon: Icon, title, text }, index) => (
-                  <div key={title} className="bg-surface/70 p-5">
+                  <div key={title} className="border-t border-edge/45 pt-4">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="y2k-icon" aria-hidden="true">
-                        <Icon className="h-5 w-5" />
-                      </span>
                       <span className="y2k-index">{`0${index + 1}`}</span>
+                      <Icon className="h-4 w-4 text-cobalt" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-bold text-ink">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-ink-soft">{text}</p>
+                    <h3 className="mt-2 font-display text-base font-bold text-ink">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-ink-soft">{text}</p>
                   </div>
                 ))}
               </div>
@@ -184,57 +174,34 @@ export default async function Home() {
           >
             <div className="border-t border-edge/45">
               {experience.map((item, index) => (
-                <div
+                <article
                   key={`${item.company}-${item.role}-${index}`}
-                  className="grid gap-4 border-b border-edge/45 py-6 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8"
+                  className="border-b border-edge/45 py-7"
                 >
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.1em] text-cobalt-deep">{item.period}</p>
-                    <p className="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-soft">{item.location}</p>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h3 className="font-display text-xl font-bold text-ink">{item.role}</h3>
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt-deep">{item.company}</p>
                   </div>
 
-                  <div className="min-w-0">
-                  <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-                    <div>
-                      <p className="font-display text-xl font-bold text-ink">{item.role}</p>
-                      <p className="mt-1 text-base font-semibold text-cobalt-deep">{item.company}</p>
-                    </div>
-                  </div>
+                  <InfoRows
+                    className="mt-4"
+                    rows={[
+                      { label: "Period", value: item.period },
+                      { label: "Location", value: item.location },
+                      { label: "Stack", value: item.technologies.join("  ·  ") },
+                    ].filter((row) => row.value && row.value.length > 0)}
+                  />
 
-                  <p className="mt-4 text-base leading-7 text-ink-soft">{item.description}</p>
+                  <p className="mt-4 max-w-3xl text-sm leading-7 text-ink-soft">{item.description}</p>
 
-                  {item.achievements.length > 0 || item.technologies.length > 0 ? (
-                    <div className="mt-5 grid gap-6 md:grid-cols-2">
-                      {item.achievements.length > 0 ? (
-                        <div>
-                          <p className="mb-3 font-mono text-sm uppercase tracking-[0.14em] text-ink-soft">Achievements</p>
-                          <ul className="space-y-2 text-sm text-ink">
-                            {item.achievements.map((achievement, achievementIndex) => (
-                              <li key={`${achievement}-${achievementIndex}`} className="flex gap-2">
-                                <Star className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden="true" />
-                                <span>{achievement}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-
-                      {item.technologies.length > 0 ? (
-                        <div>
-                          <p className="mb-3 font-mono text-sm uppercase tracking-[0.14em] text-ink-soft">Technologies</p>
-                          <div className="flex flex-wrap gap-2">
-                            {item.technologies.map((tech, techIndex) => (
-                              <span key={`${tech}-${techIndex}`} className="y2k-chip y2k-chip--blue">
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
+                  {item.achievements.length > 0 ? (
+                    <ul className="mt-4 max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-6 text-ink marker:text-cobalt">
+                      {item.achievements.map((achievement, achievementIndex) => (
+                        <li key={`${achievement}-${achievementIndex}`}>{achievement}</li>
+                      ))}
+                    </ul>
                   ) : null}
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
           </SectionShell>
@@ -252,52 +219,49 @@ export default async function Home() {
                 // Asymmetric editorial rhythm: wide / narrow, narrow / wide.
                 const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
                 return (
-                <TiltCard key={project.title} className={`${spans[index % spans.length]} h-full`}>
-                <Card
-                  interactive
-                  className="group flex h-full flex-col p-6"
-                >
-                  <div className="flex items-center justify-between gap-4 border-b border-edge/45 pb-3">
-                    <span className="y2k-index">{String(index + 1).padStart(2, "0")}</span>
-                    {project.featured ? (
-                      <Badge variant="primary">Featured</Badge>
-                    ) : (
-                      <Badge variant="neutral">Case study</Badge>
-                    )}
-                  </div>
+                  <TiltCard key={project.title} className={`${spans[index % spans.length]} h-full`}>
+                    <Card interactive className="group flex h-full flex-col p-6">
+                      <div className="flex items-center justify-between gap-4 border-b border-edge/45 pb-3">
+                        <span className="y2k-index">{String(index + 1).padStart(2, "0")}</span>
+                        {project.featured ? (
+                          <Badge variant="primary">Featured</Badge>
+                        ) : (
+                          <Badge variant="neutral">Case study</Badge>
+                        )}
+                      </div>
 
-                  <h3 className="mt-4 font-display text-xl font-bold leading-tight text-ink">{project.title}</h3>
-                  <p className="mt-2 text-sm font-medium text-cobalt-deep">{project.shortDescription}</p>
+                      <h3 className="mt-4 font-display text-xl font-bold leading-tight text-ink">{project.title}</h3>
+                      <p className="mt-2 text-sm font-medium text-cobalt-deep">{project.shortDescription}</p>
 
-                  <p className="mt-4 flex-1 text-sm leading-7 text-ink-soft">{project.description}</p>
+                      <p className="mt-4 flex-1 text-sm leading-7 text-ink-soft">{project.description}</p>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="y2k-chip">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="y2k-chip">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
 
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link href={`/projects/${project.slug}`} className={buttonClasses({ size: "sm" })}>
-                      View case study
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                    <a href={project.githubUrl} className={buttonClasses({ variant: "secondary", size: "sm" })}>
-                      GitHub
-                    </a>
-                    {project.liveUrl && project.liveUrl !== "#" ? (
-                      <a href={project.liveUrl} className={buttonClasses({ variant: "secondary", size: "sm" })}>
-                        Live Demo
-                      </a>
-                    ) : null}
-                  </div>
-                </Card>
-                </TiltCard>
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <Link href={`/projects/${project.slug}`} className={buttonClasses({ size: "sm" })}>
+                          View case study
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                        <a href={project.githubUrl} className={buttonClasses({ variant: "secondary", size: "sm" })}>
+                          GitHub
+                        </a>
+                        {project.liveUrl && project.liveUrl !== "#" ? (
+                          <a href={project.liveUrl} className={buttonClasses({ variant: "secondary", size: "sm" })}>
+                            Live Demo
+                          </a>
+                        ) : null}
+                      </div>
+                    </Card>
+                  </TiltCard>
                 );
               })}
             </div>
@@ -311,30 +275,50 @@ export default async function Home() {
             description="Reach out for product work, full-stack development, or AI-powered application projects."
             className="mt-16 md:mt-20"
           >
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-              <Card className="y2k-card--flat self-start p-6">
-                <div className="space-y-5">
-                  {[
-                    { icon: Mail, label: "Email", value: siteConfig.profile.email },
-                    { icon: Globe, label: "Availability", value: siteConfig.profile.availability },
-                    { icon: BriefcaseBusiness, label: "Focus", value: "Full-stack builds and AI product work" },
-                  ].map(({ icon: Icon, label, value }) => (
-                    <div key={label} className="flex items-center gap-3">
-                      <span className="y2k-icon" aria-hidden="true">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-mono text-sm uppercase tracking-[0.14em] text-ink-soft">{label}</p>
-                        <p className="mt-1 break-all text-base font-medium text-ink">{value}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+              <div className="min-w-0">
+                <InfoRows
+                  rows={[
+                    {
+                      label: "Email",
+                      value: (
+                        <a
+                          href={`mailto:${siteConfig.profile.email}`}
+                          className="break-all transition-colors hover:text-cobalt-deep"
+                        >
+                          {siteConfig.profile.email}
+                        </a>
+                      ),
+                    },
+                    { label: "Availability", value: siteConfig.profile.availability },
+                    { label: "Focus", value: "Full-stack builds and AI product work" },
+                    {
+                      label: "Elsewhere",
+                      value: (
+                        <span className="flex flex-wrap gap-x-4 gap-y-1">
+                          {siteConfig.socialLinks.map((link) => (
+                            <a
+                              key={link.label}
+                              href={link.href}
+                              aria-label={link.ariaLabel}
+                              className="transition-colors hover:text-cobalt-deep"
+                            >
+                              {link.label}
+                            </a>
+                          ))}
+                        </span>
+                      ),
+                    },
+                  ]}
+                />
+              </div>
 
-              <Card className="min-w-0 p-6">
-                <EmailGenerator />
-              </Card>
+              <div className="min-w-0">
+                <p className="y2k-kicker">Message draft</p>
+                <div className="mt-4">
+                  <EmailGenerator />
+                </div>
+              </div>
             </div>
           </SectionShell>
         </main>
