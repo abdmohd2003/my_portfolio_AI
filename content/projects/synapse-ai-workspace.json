@@ -1,0 +1,40 @@
+{
+  "title": "Synapse AI Workspace",
+  "slug": "synapse-ai-workspace",
+  "category": "",
+  "shortDescription": "Production-grade AI workspace inspired by ChatGPT, Cursor, and Notion, built as a monorepo.",
+  "description": "A production-grade AI workspace inspired by ChatGPT, Cursor, and Notion. The project is built in public from the ground up with production-quality engineering practices, a monorepo architecture, and incremental development.",
+  "role": "",
+  "contributions": [],
+  "problem": "Building an AI workspace requires coordinating a modern frontend, a backend API, shared packages, and production-grade tooling in a maintainable way.",
+  "solution": "Set up a monorepo using Bun, TypeScript, Next.js, and Express.js, with Docker, Husky, ESLint, and Prettier to support scalable, production-quality development.",
+  "highlights": "",
+  "features": [
+    "Monorepo architecture",
+    "Next.js frontend",
+    "Express.js backend",
+    "Bun and TypeScript tooling",
+    "Docker-based development",
+    "Linting and formatting with ESLint and Prettier",
+    "Git hooks with Husky"
+  ],
+  "tags": [
+    "Bun",
+    "TypeScript",
+    "Next.js",
+    "Express.js",
+    "Monorepo",
+    "Docker",
+    "Husky",
+    "ESLint",
+    "Prettier"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/synapse_AI",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/synapse_AI",
+  "draft": false,
+  "featured": true,
+  "order": 6
+}

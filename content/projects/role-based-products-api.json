@@ -1,0 +1,38 @@
+{
+  "title": "Role-Based Products API",
+  "slug": "role-based-products-api",
+  "category": "",
+  "shortDescription": "Express REST API with JWT authentication and role-based authorization for products.",
+  "description": "An Express REST API with user signup and login, JWT authentication, and role-based authorization. Product reads are public, while create, update, and delete require an admin token.",
+  "role": "",
+  "contributions": [],
+  "problem": "APIs need secure authentication and clear authorization rules so public reads remain open while sensitive operations stay protected.",
+  "solution": "Built an Express 4 API with PostgreSQL, JWT tokens, bcrypt password hashing, role-based authorization, CORS, and structured logging with Pino.",
+  "highlights": "",
+  "features": [
+    "User signup and login",
+    "JWT authentication",
+    "Role-based authorization",
+    "Public product reads",
+    "Admin-only product writes",
+    "PostgreSQL persistence",
+    "Structured logging"
+  ],
+  "tags": [
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "JWT",
+    "bcrypt",
+    "Pino",
+    "CORS"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/role_based",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/role_based",
+  "draft": false,
+  "featured": false,
+  "order": 10
+}

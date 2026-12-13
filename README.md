@@ -6,7 +6,8 @@ A modern AI-powered personal portfolio built with Next.js, TypeScript, Tailwind 
 
 - Responsive portfolio homepage with hero, about, skills, experience, projects, and contact sections
 - Reusable design system with cards, badges, buttons, and section layout primitives
-- Data-driven content management via `src/content/site.ts` and `src/content/portfolio.ts`
+- File-based project content (`content/projects/*.json`) with a Git-based admin dashboard
+- Private import and sync of GitHub repositories as project drafts
 - Project detail pages with static generation for individual case studies
 - SEO metadata, robots.txt, and sitemap generation
 - Gemini-powered AI assistant with controlled portfolio context
@@ -28,8 +29,13 @@ A modern AI-powered personal portfolio built with Next.js, TypeScript, Tailwind 
 ## Project structure
 
 ```bash
+content/
+  projects/            # one JSON file per project (source of truth)
+public/
+  admin/               # Sveltia CMS shell, config and import page
 app/
   api/
+    admin/             # login, repos, import, sync (private)
     chat/route.ts
     email/route.ts
   globals.css
@@ -52,8 +58,15 @@ src/
     layout/
     ui/
   content/
-    portfolio.ts
+    portfolio.ts       # skills, experience
     site.ts
+  lib/
+    projects.ts        # project loader, filtering and sorting
+    project-store.ts   # writes project files (Git commit or local disk)
+    project-import.ts  # GitHub draft and sync rules
+    github.ts          # server-side GitHub client
+    admin-auth.ts      # admin cookie and password check
+proxy.ts               # blocks the admin API without a session
 ```
 
 ## Local development
@@ -71,14 +84,24 @@ Open http://localhost:3000
 Create a local `.env.local` file in the project root with these values:
 
 ```bash
-GEMINI_API_KEY=your_gemini_key_here
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+GEMINI_API_KEY=your_gemini_key_here
+ADMIN_PASSWORD=choose-a-password
+ADMIN_SESSION_SECRET=run-openssl-rand-base64-32
+GITHUB_TOKEN=your-fine-grained-token
 ```
 
 Notes:
 - GEMINI_API_KEY is required for the AI chat and email generation flow.
 - GEMINI_MODEL is optional and defaults to `gemini-3.6-flash`.
+- ADMIN_PASSWORD and ADMIN_SESSION_SECRET protect `/admin/import`.
+- GITHUB_TOKEN lets the server read repositories and commit content. It never reaches the browser.
 - Keep `.env.local` private and do not commit it.
+
+## Content management
+
+Project content is one JSON file per project in `content/projects/`. The public site reads those
+files at build time. See `docs/content-management.md` for the full guide.
 
 ## Resume sync (private, not in GitHub)
 
@@ -168,8 +191,9 @@ Several TypeScript lint issues were cleaned up, including explicit `any` typing 
 
 The content is intentionally centralized to make updates easy:
 
+- `content/projects/` — projects (manage them at `/admin`)
 - `src/content/site.ts` — profile, navigation, social links
-- `src/content/portfolio.ts` — skills, experience, projects
-- `src/ai/knowledge/` — AI assistant knowledge base
+- `src/content/portfolio.ts` — skills, experience
+- `src/ai/knowledge/` — AI assistant knowledge base for profile, skills and experience
 
 This separation keeps the portfolio content flexible while preserving a clean, maintainable architecture.

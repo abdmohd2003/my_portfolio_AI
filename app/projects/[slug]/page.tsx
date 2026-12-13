@@ -2,13 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { projectItems } from "@/content/portfolio";
+import { getPublishedProject, getPublishedProjects } from "@/lib/projects";
 import { buttonClasses } from "@/components/ui/button";
 import { InfoRows } from "@/components/ui/info-rows";
 import { Rim } from "@/components/ui/rim";
 
+// Only published slugs are built. Any other slug is a real 404, so drafts stay out.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return projectItems.map((project) => ({ slug: project.slug }));
+  return getPublishedProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -17,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const resolvedParams = await params;
-  const project = projectItems.find((item) => item.slug === resolvedParams.slug);
+  const project = getPublishedProject(resolvedParams.slug);
 
   if (!project) {
     return { title: "Project not found" };
@@ -41,13 +44,13 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = await params;
-  const project = projectItems.find((item) => item.slug === resolvedParams.slug);
+  const project = getPublishedProject(resolvedParams.slug);
 
   if (!project) {
     notFound();
   }
 
-  const projectIndex = projectItems.findIndex((item) => item.slug === project.slug) + 1;
+  const projectIndex = getPublishedProjects().findIndex((item) => item.slug === project.slug) + 1;
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-28 pt-10 sm:px-6 lg:px-8 lg:pt-12">
@@ -71,9 +74,20 @@ export default async function ProjectDetailPage({
             </h1>
           </div>
 
+          {project.coverImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={project.coverImage}
+              alt={`${project.title} cover`}
+              className="mt-6 aspect-[16/9] w-full rounded-xl border border-edge/45 object-cover"
+            />
+          ) : null}
+
           <InfoRows
             className="mt-6 max-w-3xl"
             rows={[
+              ...(project.category ? [{ label: "Category", value: project.category }] : []),
+              ...(project.role ? [{ label: "Role", value: project.role }] : []),
               { label: "Stack", value: project.tags.join("  ·  ") },
               ...(project.liveUrl && project.liveUrl !== "#"
                 ? [{ label: "Live", value: <a href={project.liveUrl} className="text-cobalt-deep hover:underline">{project.liveUrl}</a> }]
@@ -142,6 +156,45 @@ export default async function ProjectDetailPage({
               and building a stable foundation that can scale as requirements evolve.
             </p>
           </section>
+
+          {project.contributions.length > 0 ? (
+            <section className="mt-8 border-t border-edge/45 pt-6">
+              <h2 className="font-display text-2xl font-bold text-ink">What I contributed</h2>
+              <ul className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
+                {project.contributions.map((contribution) => (
+                  <li key={contribution} className="flex items-start gap-3 border-t border-edge/30 pt-3">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden="true" />
+                    <span className="text-sm leading-6 text-ink">{contribution}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {project.highlights ? (
+            <section className="mt-8 border-t border-edge/45 pt-6">
+              <h2 className="font-display text-2xl font-bold text-ink">Technical highlights</h2>
+              <p className="mt-3 max-w-3xl whitespace-pre-line text-sm leading-7 text-ink-soft">{project.highlights}</p>
+            </section>
+          ) : null}
+
+          {project.images.length > 0 ? (
+            <section className="mt-8 border-t border-edge/45 pt-6">
+              <h2 className="font-display text-2xl font-bold text-ink">Gallery</h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {project.images.map((image) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={image}
+                    src={image}
+                    alt=""
+                    loading="lazy"
+                    className="w-full rounded-xl border border-edge/45 object-cover"
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
         </div>
       </article>
     </main>

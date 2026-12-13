@@ -1,0 +1,42 @@
+{
+  "title": "Collaborative CRM Platform",
+  "slug": "crm-platform",
+  "category": "",
+  "shortDescription": "Full-stack CRM platform with business workflow management and AI-powered chatbot integration.",
+  "description": "A collaborative customer relationship management platform developed to manage leads, deals, companies, tasks, orders, and payments while providing an AI-powered chatbot experience.",
+  "role": "",
+  "contributions": [],
+  "problem": "Customer relationship workflows can become difficult to manage when leads, companies, deals, tasks, orders, and payments are spread across disconnected systems.",
+  "solution": "Developed a centralized CRM platform that brings important customer and business workflows into a unified application, with an AI-powered chatbot integrated into the user experience.",
+  "highlights": "",
+  "features": [
+    "Lead Management",
+    "Deal Management",
+    "Company Management",
+    "Task Management",
+    "Order Management",
+    "Payment Management",
+    "AI-powered chatbot",
+    "REST API integration",
+    "Responsive dashboard interface",
+    "Modular application architecture"
+  ],
+  "tags": [
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Tailwind CSS",
+    "AI",
+    "Gemini",
+    "RAG"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/CRM_fullstack",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/CRM_fullstack",
+  "draft": false,
+  "featured": true,
+  "order": 2
+}

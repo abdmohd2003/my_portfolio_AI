@@ -1,0 +1,33 @@
+{
+  "title": "E-commerce Application",
+  "slug": "ecommerce-application",
+  "category": "",
+  "shortDescription": "Scalable storefront and product management workflow.",
+  "description": "A storefront concept focused on product discovery, catalog structure, user flow, and clean e-commerce UX.",
+  "role": "",
+  "contributions": [],
+  "problem": "Online stores need a strong product and cart experience that feels reliable, scalable, and easy to expand with new features.",
+  "solution": "A commerce-focused application with product organization, category views, and a modern customer-facing layout built for future expansion.",
+  "highlights": "",
+  "features": [
+    "Product catalog views",
+    "User authentication",
+    "Cart and checkout flow",
+    "Responsive storefront",
+    "Admin-friendly structure"
+  ],
+  "tags": [
+    "Next.js",
+    "MongoDB",
+    "Tailwind",
+    "Auth"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/main_Ecommerce",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/main_Ecommerce",
+  "draft": false,
+  "featured": false,
+  "order": 4
+}

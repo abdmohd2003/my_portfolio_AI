@@ -1,0 +1,36 @@
+{
+  "title": "Admin Dashboard (MUI)",
+  "slug": "admin-dashboard-mui",
+  "category": "",
+  "shortDescription": "Admin dashboard for products and categories using the Platzi Fake Store API.",
+  "description": "An admin dashboard UI for managing products and categories, built with React, Vite, Material UI, React Router, and Axios against the Platzi Fake Store API.",
+  "role": "",
+  "contributions": [],
+  "problem": "Admin users need a clear interface to manage product and category data with guarded routes and a consistent component library.",
+  "solution": "Built a React and Vite admin dashboard with Material UI components, React Router for navigation and guarded routes, and Axios for API communication.",
+  "highlights": "",
+  "features": [
+    "Product management",
+    "Category management",
+    "Guarded routes",
+    "Material UI components",
+    "Axios HTTP client",
+    "Vite build tooling"
+  ],
+  "tags": [
+    "React",
+    "Vite",
+    "Material UI",
+    "React Router",
+    "Axios",
+    "ESLint"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/admin-app-material-ui",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/admin-app-material-ui",
+  "draft": false,
+  "featured": false,
+  "order": 8
+}

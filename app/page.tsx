@@ -17,7 +17,8 @@ import { SkillsStage } from "@/components/three/skills-stage";
 import { StatusDevice } from "@/components/y2k/status-device";
 import { Swooshes } from "@/components/y2k/swooshes";
 import { siteConfig } from "@/content/site";
-import { experienceItems, projectItems, skillGroups } from "@/content/portfolio";
+import { experienceItems, skillGroups } from "@/content/portfolio";
+import { getPublishedProjects } from "@/lib/projects";
 import { getResumeContent } from "@/lib/resume";
 
 const focusAreas = [
@@ -34,6 +35,7 @@ export default async function Home() {
   const aboutText = resume.summary ?? defaultSummary;
   const skills = resume.skills.length > 0 ? resume.skills : skillGroups;
   const experience = resume.experience.length > 0 ? resume.experience : experienceItems;
+  const projects = getPublishedProjects();
 
   return (
     <div className="min-h-screen">
@@ -215,11 +217,11 @@ export default async function Home() {
             className="mt-16 md:mt-20"
           >
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              {projectItems.map((project, index) => {
+              {projects.map((project, index) => {
                 // Asymmetric editorial rhythm: wide / narrow, narrow / wide.
                 const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
                 return (
-                  <TiltCard key={project.title} className={`${spans[index % spans.length]} h-full`}>
+                  <TiltCard key={project.slug} className={`${spans[index % spans.length]} h-full`}>
                     <Card interactive className="group flex h-full flex-col p-6">
                       <div className="flex items-center justify-between gap-4 border-b border-edge/45 pb-3">
                         <span className="y2k-index">{String(index + 1).padStart(2, "0")}</span>
@@ -229,6 +231,16 @@ export default async function Home() {
                           <Badge variant="neutral">Case study</Badge>
                         )}
                       </div>
+
+                      {project.coverImage ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={project.coverImage}
+                          alt=""
+                          loading="lazy"
+                          className="mt-4 aspect-[16/9] w-full rounded-xl border border-edge/45 object-cover"
+                        />
+                      ) : null}
 
                       <h3 className="mt-4 font-display text-xl font-bold leading-tight text-ink">{project.title}</h3>
                       <p className="mt-2 text-sm font-medium text-cobalt-deep">{project.shortDescription}</p>

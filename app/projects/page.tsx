@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { projectItems } from "@/content/portfolio";
+import { getPublishedProjects } from "@/lib/projects";
 import { buttonClasses } from "@/components/ui/button";
 import { Rim } from "@/components/ui/rim";
 
 export default function ProjectsPage() {
+  const projects = getPublishedProjects();
+
   return (
     <main className="mx-auto max-w-6xl px-4 pb-28 pt-10 sm:px-6 lg:px-8 lg:pt-12">
       <Link href="/" className={buttonClasses({ variant: "secondary", size: "sm" })}>
@@ -17,7 +19,7 @@ export default function ProjectsPage() {
         <div className="p-6 md:p-8 lg:p-10">
           <div className="border-t border-edge/45 pt-5">
             <p className="y2k-kicker">
-              <span className="text-cobalt-deep">{String(projectItems.length).padStart(2, "0")}</span>
+              <span className="text-cobalt-deep">{String(projects.length).padStart(2, "0")}</span>
               <span aria-hidden="true"> / </span>
               <span>case studies</span>
             </p>
@@ -27,7 +29,7 @@ export default function ProjectsPage() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {projectItems.map((project, index) => {
+            {projects.map((project, index) => {
               // Same asymmetric rhythm as the home page grid.
               const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
               return (
@@ -43,6 +45,16 @@ export default function ProjectsPage() {
                       <span className="y2k-index">Case study</span>
                     )}
                   </div>
+
+                  {project.coverImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={project.coverImage}
+                      alt=""
+                      loading="lazy"
+                      className="mt-4 aspect-[16/9] w-full rounded-xl border border-edge/45 object-cover"
+                    />
+                  ) : null}
 
                   <h2 className="mt-4 font-display text-xl font-bold leading-tight text-ink">{project.title}</h2>
                   <p className="mt-2 flex-1 text-sm leading-7 text-ink-soft">{project.shortDescription}</p>

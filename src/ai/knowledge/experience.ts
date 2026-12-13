@@ -1,18 +1,36 @@
+/** Experience knowledge for the AI assistant. Keep in step with experienceItems in src/content/portfolio.ts. */
+
 export const experienceKnowledge = [
   {
     company: "Upcode Software Labs",
     role: "Full Stack Developer Intern",
     location: "Kannur, Kerala, India",
-    period: "October 2025 — July 2026",
-    summary: "Worked as a Full Stack Developer Intern contributing to production-ready MERN applications for CRM and e-commerce use cases. Worked across frontend development, backend APIs, database integration, authentication, business workflows, and AI-powered chatbot integration.",
-    responsibilities: ["Contributed to production-ready MERN applications for customer relationship management and e-commerce solutions.", "Worked on a collaborative CRM platform with Lead, Deal, Company, Task, Order, and Payment Management modules.", "Contributed to AI-powered chatbot integration within the CRM platform.", "Developed a full-stack e-commerce application with secure authentication, product management, order processing, payment workflows, and responsive interfaces.", "Built REST APIs using Node.js and Express.js.", "Integrated MongoDB databases and worked with database-driven application workflows.", "Developed reusable React.js components and responsive interfaces using Tailwind CSS.", "Followed modular development practices and clean architecture principles to improve maintainability.", "Collaborated with developers using Git, GitHub, code reviews, and asynchronous workflows.",],
-    achievements: ["Contributed to production-ready full-stack applications.", "Helped develop and organize multiple CRM business modules.", "Worked on AI chatbot integration within a business application.", "Developed complete e-commerce workflows spanning frontend, backend, database, authentication, orders, and payments.", "Improved application maintainability through modular development and clean architecture.",],
+    period: "Oct 2025 — Jul 2026",
+    summary:
+      "Contributed to production-ready MERN applications for customer relationship management and e-commerce solutions, working across frontend, backend, database, and AI-powered features.",
+    achievements: [
+      "Contributed to the development of production-ready MERN applications for CRM and e-commerce use cases.",
+      "Led development of a collaborative CRM platform by coordinating team tasks and implementing Lead, Deal, Company, Task, Order, and Payment Management modules.",
+      "Integrated an AI-powered chatbot into the CRM platform to provide intelligent assistance within the application.",
+      "Developed a full-stack e-commerce application with secure authentication, product management, order processing, payment workflows, and responsive user interfaces.",
+      "Built scalable REST APIs and integrated MongoDB databases using Node.js and Express.js.",
+      "Developed reusable and responsive frontend components using React.js and Tailwind CSS.",
+      "Improved application performance and maintainability through clean architecture, modular development practices, and efficient database design.",
+      "Collaborated with the development team using Git, GitHub, code reviews, and asynchronous workflows.",
+    ],
+    technologies: [
+      "React.js",
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Tailwind CSS",
+      "REST APIs",
+      "Git",
+      "GitHub",
+      "AI Chatbot Integration",
+    ],
   },
-  // {
-  //   company: "Product Engineering Portfolio",
-  //   role: "Frontend & Backend Developer",
-  //   location: "Remote",
-  //   period: "2022 — 2023",
-  //   summary: "Developed modern interfaces and API-backed applications, connecting strong UX decisions with maintainable backend systems and clear product flows.",
-  // },
 ];

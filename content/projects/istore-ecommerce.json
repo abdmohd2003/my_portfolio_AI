@@ -1,0 +1,37 @@
+{
+  "title": "iStore E-Commerce Platform",
+  "slug": "istore-ecommerce",
+  "category": "",
+  "shortDescription": "Premium Apple-focused e-commerce platform with authentication, cart, and admin product management.",
+  "description": "A sleek, modern e-commerce platform designed for Apple enthusiasts. It features a premium dark glassmorphic design, secure authentication, a shopping cart, admin product management, and dynamic image uploads.",
+  "role": "",
+  "contributions": [],
+  "problem": "An online store needs secure authentication, product management, cart functionality, and a responsive, premium user experience.",
+  "solution": "Built a full-stack e-commerce application with a Node.js and Express.js backend, MongoDB persistence, Handlebars views, bcrypt authentication, sessions, and Bootstrap-based responsive styling.",
+  "highlights": "",
+  "features": [
+    "Premium dark glassmorphic UI",
+    "User signup and login with bcrypt",
+    "Shopping cart",
+    "Admin product CRUD",
+    "Dynamic image uploads",
+    "Responsive layout"
+  ],
+  "tags": [
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Handlebars",
+    "Bootstrap",
+    "bcrypt",
+    "Express Session"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/Istore-E-Commerce",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/Istore-E-Commerce",
+  "draft": false,
+  "featured": false,
+  "order": 9
+}

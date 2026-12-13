@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Small saving on every response, and one less clue about the stack.
   poweredByHeader: false,
+  async rewrites() {
+    return [
+      // The CMS is a single HTML file; Next.js does not map /admin to an index file by itself.
+      { source: "/admin", destination: "/admin/index.html" },
+      { source: "/admin/import", destination: "/admin/import.html" },
+    ];
+  },
   async headers() {
     return [
       {

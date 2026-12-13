@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { projectItems } from "@/content/portfolio";
+import { getPublishedProjects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    ...projectItems.map((project) => ({
+    ...getPublishedProjects().map((project) => ({
       url: `${baseUrl}/projects/${encodeURIComponent(project.slug)}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

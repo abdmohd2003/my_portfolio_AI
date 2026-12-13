@@ -1,0 +1,124 @@
+# Admin dashboard configuration (Sveltia CMS).
+# Content is stored as one JSON file per project in content/projects/.
+# Uploaded images go to public/images/projects/.
+
+backend:
+  name: github
+  repo: abdmohd2003/my_portfolio_AI
+  branch: main
+
+media_folder: public/images/projects
+public_folder: /images/projects
+
+# "simple" commits straight to the branch. Switch to "editorial_workflow" if
+# you want a pull request per entry instead.
+publish_mode: simple
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{order}} · {{title}}{{draft}}"
+    sortable_fields: [order, title]
+    view_filters:
+      - label: Published
+        field: draft
+        pattern: false
+      - label: Drafts
+        field: draft
+        pattern: true
+    view_groups:
+      - label: Category
+        field: category
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: slug
+        label: Slug
+        widget: string
+        hint: Lowercase letters, numbers and dashes only. This becomes /projects/<slug>.
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use lowercase letters, numbers and single dashes."]
+      - name: category
+        label: Category
+        widget: string
+        required: false
+        hint: Optional. Example, Full stack or Frontend.
+      - name: shortDescription
+        label: Short description
+        widget: text
+        hint: One line. Shown on the project cards.
+      - name: description
+        label: Detailed description
+        widget: text
+      - name: role
+        label: My role
+        widget: string
+        required: false
+      - name: contributions
+        label: My contributions
+        widget: list
+        required: false
+      - name: problem
+        label: Problem
+        widget: text
+      - name: solution
+        label: Solution
+        widget: text
+      - name: highlights
+        label: Technical challenge or highlights
+        widget: text
+        required: false
+      - name: features
+        label: What it includes
+        widget: list
+        required: false
+      - name: tags
+        label: Tech stack
+        widget: list
+        hint: One technology per item.
+      - name: coverImage
+        label: Cover image
+        widget: image
+        required: false
+      - name: images
+        label: Additional images
+        widget: list
+        required: false
+        field:
+          name: image
+          label: Image
+          widget: image
+      - name: githubUrl
+        label: GitHub URL
+        widget: string
+        required: false
+      - name: liveUrl
+        label: Live demo URL
+        widget: string
+        required: false
+      - name: githubRepo
+        label: Linked GitHub repository
+        widget: string
+        required: false
+        hint: owner/repo. Needed for "Sync from GitHub" on /admin/import.
+      - name: draft
+        label: Draft (hidden from the public site)
+        widget: boolean
+        default: true
+      - name: featured
+        label: Featured
+        widget: boolean
+        default: false
+      - name: order
+        label: Display order
+        widget: number
+        value_type: int
+        default: 999
+        hint: Smaller numbers come first.

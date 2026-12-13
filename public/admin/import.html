@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Import projects from GitHub</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #17121f;
+        --soft: #5c5566;
+        --line: #d9d2e4;
+        --bg: #faf4fd;
+        --card: #ffffff;
+        --accent: #3b3bd6;
+        --danger: #b3261e;
+        --ok: #1d6f42;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #f4eeff;
+          --soft: #b4abc4;
+          --line: #3a3145;
+          --bg: #0d0914;
+          --card: #16101f;
+          --accent: #a3a3ff;
+          --danger: #ff8b82;
+          --ok: #7ee2a8;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1rem 4rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 60rem; margin: 0 auto; }
+      h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+      h2 { font-size: 1.1rem; margin: 2rem 0 0.75rem; }
+      p { margin: 0 0 0.75rem; }
+      .muted { color: var(--soft); font-size: 0.9rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        padding: 1rem;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      .stack { display: grid; gap: 0.75rem; }
+      input[type="password"], input[type="search"] {
+        flex: 1 1 16rem;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+      }
+      button {
+        padding: 0.55rem 0.9rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+      }
+      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      button:disabled { opacity: 0.55; cursor: not-allowed; }
+      ul { list-style: none; margin: 0; padding: 0; }
+      li {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-top: 1px solid var(--line);
+      }
+      li:first-child { border-top: 0; }
+      .repo-name { font-weight: 600; word-break: break-word; }
+      .meta { color: var(--soft); font-size: 0.85rem; }
+      .tag {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0 0.5rem;
+        font-size: 0.75rem;
+        margin-left: 0.35rem;
+      }
+      .msg { margin-top: 0.75rem; font-size: 0.9rem; }
+      .msg.error { color: var(--danger); }
+      .msg.ok { color: var(--ok); }
+      .hidden { display: none !important; }
+      code { background: var(--bg); border: 1px solid var(--line); border-radius: 0.25rem; padding: 0.05rem 0.3rem; }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Import and sync projects</h1>
+      <p class="muted">
+        Imported repositories become <strong>draft</strong> projects. Review and publish them in the
+        <a href="/admin">dashboard</a>.
+      </p>
+
+      <p id="status" class="muted">Checking your session…</p>
+
+      <section id="login" class="card hidden">
+        <h2 style="margin-top: 0">Sign in</h2>
+        <form id="login-form" class="row">
+          <input type="password" id="password" placeholder="Admin password" autocomplete="current-password" required />
+          <button type="submit" class="primary">Sign in</button>
+        </form>
+        <p id="login-msg" class="msg error"></p>
+      </section>
+
+      <div id="app" class="hidden">
+        <div class="row" style="justify-content: space-between">
+          <span class="muted" id="repo-info"></span>
+          <button id="logout" type="button">Sign out</button>
+        </div>
+
+        <section>
+          <h2>Repositories</h2>
+          <div class="row">
+            <input type="search" id="search" placeholder="Filter by name, language or topic" />
+            <button id="reload" type="button">Reload list</button>
+          </div>
+          <p id="repos-msg" class="msg"></p>
+          <div class="card" style="margin-top: 0.75rem; max-height: 26rem; overflow: auto">
+            <ul id="repos"></ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Linked projects</h2>
+          <p class="muted">
+            Sync updates only: GitHub URL, linked repository, topics (when you tick the box), and the live
+            demo URL when it is empty. Your text, images, role, featured flag, order and status never change.
+          </p>
+          <p id="sync-msg" class="msg"></p>
+          <div class="card" style="max-height: 26rem; overflow: auto">
+            <ul id="projects"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      let state = { authenticated: false, githubReady: false, passwordReady: false, repos: [], projects: [] };
+
+      async function api(path, options = {}) {
+        const response = await fetch(path, {
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          ...options,
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+        return data;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (character) => {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
+        });
+      }
+
+      function showMessage(target, text, kind) {
+        target.textContent = text || "";
+        target.className = `msg ${kind || ""}`.trim();
+      }
+
+      function renderStatus() {
+        const status = $("status");
+        if (!state.passwordReady) {
+          status.innerHTML =
+            "The dashboard is not configured yet. Set <code>ADMIN_PASSWORD</code> and <code>ADMIN_SESSION_SECRET</code> in the server environment.";
+          return;
+        }
+        if (!state.authenticated) {
+          status.textContent = "Sign in with the admin password to import projects.";
+          return;
+        }
+        status.textContent = state.githubReady
+          ? "Signed in. GitHub access is ready."
+          : "Signed in, but GITHUB_TOKEN is missing on the server, so imports cannot run yet.";
+      }
+
+      function renderRepos() {
+        const list = $("repos");
+        const query = $("search").value.trim().toLowerCase();
+
+        const filtered = state.repos.filter((repo) => {
+          if (!query) return true;
+          const haystack = [repo.fullName, repo.description, repo.language, ...(repo.topics || [])]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (!state.githubReady) {
+          list.innerHTML = "";
+          showMessage($("repos-msg"), "Add GITHUB_TOKEN on the server to list repositories.", "error");
+          return;
+        }
+
+        if (filtered.length === 0) {
+          list.innerHTML = '<li class="muted">No repositories match.</li>';
+          return;
+        }
+
+        list.innerHTML = filtered
+          .map((repo) => {
+            const badges = [
+              repo.language ? `<span class="tag">${escapeHtml(repo.language)}</span>` : "",
+              repo.isPrivate ? '<span class="tag">private</span>' : "",
+              repo.isArchived ? '<span class="tag">archived</span>' : "",
+            ].join("");
+
+            return `<li>
+              <div>
+                <div class="repo-name">${escapeHtml(repo.fullName)}${badges}</div>
+                <div class="meta">${escapeHtml(repo.description || "No description")}</div>
+              </div>
+              <button type="button" class="primary" data-import="${escapeHtml(repo.fullName)}">Import draft</button>
+            </li>`;
+          })
+          .join("");
+      }
+
+      function renderProjects() {
+        const list = $("projects");
+        const linked = state.projects.filter((project) => project.githubRepo);
+
+        if (linked.length === 0) {
+          list.innerHTML = '<li class="muted">No project has a linked repository yet.</li>';
+          return;
+        }
+
+        list.innerHTML = linked
+          .map(
+            (project) => `<li>
+              <div>
+                <div class="repo-name">${escapeHtml(project.title)}</div>
+                <div class="meta">${escapeHtml(project.githubRepo)}${project.draft ? " · draft" : ""}</div>
+              </div>
+              <div class="row">
+                <label class="meta">
+                  <input type="checkbox" data-tags="${escapeHtml(project.slug)}" />
+                  Also update tech stack from topics
+                </label>
+                <button type="button" data-sync="${escapeHtml(project.slug)}">Sync</button>
+              </div>
+            </li>`,
+          )
+          .join("");
+      }
+
+      async function loadProjects() {
+        const data = await api("/api/admin/projects");
+        state.projects = data.projects || [];
+        renderProjects();
+      }
+
+      async function loadRepos() {
+        showMessage($("repos-msg"), "Loading repositories…");
+        try {
+          const data = await api("/api/admin/github/repos");
+          state.repos = data.repos || [];
+          showMessage($("repos-msg"), `${state.repos.length} repositories.`);
+          renderRepos();
+        } catch (error) {
+          showMessage($("repos-msg"), error.message, "error");
+        }
+      }
+
+      async function start() {
+        let reachable = true;
+
+        try {
+          Object.assign(state, await api("/api/admin/session"));
+        } catch (error) {
+          reachable = false;
+          $("status").textContent = `Could not reach the admin API: ${error.message}`;
+        }
+
+        if (reachable) renderStatus();
+        $("login").classList.toggle("hidden", !(state.passwordReady && !state.authenticated));
+        $("app").classList.toggle("hidden", !state.authenticated);
+        $("repo-info").textContent = state.authenticated ? `Saving to ${state.repo} (${state.branch})` : "";
+
+        if (state.authenticated) {
+          loadProjects().catch((error) => showMessage($("sync-msg"), error.message, "error"));
+          if (state.githubReady) loadRepos();
+          else renderRepos();
+        }
+      }
+
+      $("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        showMessage($("login-msg"), "");
+        try {
+          await api("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({ password: $("password").value }),
+          });
+          $("password").value = "";
+          await start();
+        } catch (error) {
+          showMessage($("login-msg"), error.message, "error");
+        }
+      });
+
+      $("logout").addEventListener("click", async () => {
+        await api("/api/admin/logout", { method: "POST" }).catch(() => {});
+        window.location.reload();
+      });
+
+      $("reload").addEventListener("click", () => {
+        loadRepos();
+        loadProjects().catch(() => {});
+      });
+
+      $("search").addEventListener("input", renderRepos);
+
+      $("repos").addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-import]");
+        if (!button) return;
+
+        const fullName = button.getAttribute("data-import");
+        button.disabled = true;
+        button.textContent = "Importing…";
+
+        try {
+          const result = await api("/api/admin/import", {
+            method: "POST",
+            body: JSON.stringify({ fullName }),
+          });
+          showMessage($("repos-msg"), result.message, "ok");
+          await loadProjects();
+        } catch (error) {
+          showMessage($("repos-msg"), error.message, "error");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Import draft";
+        }
+      });
+
+      $("projects").addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-sync]");
+        if (!button) return;
+
+        const slug = button.getAttribute("data-sync");
+        const checkbox = document.querySelector(`[data-tags="${slug}"]`);
+        button.disabled = true;
+        button.textContent = "Syncing…";
+
+        try {
+          const result = await api("/api/admin/sync", {
+            method: "POST",
+            body: JSON.stringify({ slug, updateTags: Boolean(checkbox && checkbox.checked) }),
+          });
+          showMessage($("sync-msg"), result.message, result.changes && result.changes.length ? "ok" : "");
+        } catch (error) {
+          showMessage($("sync-msg"), error.message, "error");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Sync";
+        }
+      });
+
+      start();
+    </script>
+  </body>
+</html>

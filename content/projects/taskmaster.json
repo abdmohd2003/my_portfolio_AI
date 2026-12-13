@@ -1,0 +1,36 @@
+{
+  "title": "TaskMaster – Full-Stack Todo Application",
+  "slug": "taskmaster",
+  "category": "",
+  "shortDescription": "Full-stack task management application with CRUD operations, REST APIs, and MongoDB.",
+  "description": "A full-stack task management application designed to demonstrate CRUD operations, REST API development, MongoDB integration, state management, and responsive frontend development.",
+  "role": "",
+  "contributions": [],
+  "problem": "Task management applications need simple and reliable workflows for creating, updating, organizing, and completing tasks.",
+  "solution": "Built a full-stack todo application with a React frontend, Node.js and Express.js backend, MongoDB database, REST APIs, and responsive state-driven UI updates.",
+  "highlights": "",
+  "features": [
+    "Create tasks",
+    "Read tasks",
+    "Update tasks",
+    "Delete tasks",
+    "REST API integration",
+    "MongoDB persistence",
+    "State management",
+    "Responsive UI"
+  ],
+  "tags": [
+    "React",
+    "Node.js",
+    "MongoDB",
+    "API"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/todo",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/todo",
+  "draft": false,
+  "featured": false,
+  "order": 5
+}

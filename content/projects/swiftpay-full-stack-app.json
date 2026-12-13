@@ -1,0 +1,38 @@
+{
+  "title": "SwiftPay Full Stack App",
+  "slug": "swiftpay-full-stack-app",
+  "category": "",
+  "shortDescription": "Full-stack payment application with JWT authentication, MongoDB transactions, and REST APIs.",
+  "description": "A full-stack payment application built to demonstrate secure authentication, transaction handling, REST API development, database integration, and responsive frontend development.",
+  "role": "",
+  "contributions": [],
+  "problem": "Payment applications require secure authentication, reliable transaction handling, validation, and consistent communication between frontend and backend systems.",
+  "solution": "Built a full-stack payment application using React, Node.js, Express.js, MongoDB, JWT authentication, and REST APIs, with transaction handling and responsive UI flows.",
+  "highlights": "",
+  "features": [
+    "JWT authentication",
+    "MongoDB transactions",
+    "User search",
+    "Debounced search",
+    "Backend validation",
+    "Responsive interface",
+    "Secure authentication flow"
+  ],
+  "tags": [
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Tailwind CSS",
+    "JWT",
+    "REST APIs"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/Swiftpay-paymentApp",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/Swiftpay-paymentApp",
+  "draft": false,
+  "featured": true,
+  "order": 3
+}

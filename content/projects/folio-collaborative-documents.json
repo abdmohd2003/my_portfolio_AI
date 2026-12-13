@@ -1,0 +1,40 @@
+{
+  "title": "Folio Collaborative Documents",
+  "slug": "folio-collaborative-documents",
+  "category": "",
+  "shortDescription": "Collaborative rich-text document app with sharing, PostgreSQL persistence, and a Vercel deployment.",
+  "description": "A small collaborative document application. Users can create and rename documents, write with rich text, import text files, and invite another demo user to edit. Backend access rules are enforced relative to the selected identity.",
+  "role": "",
+  "contributions": [],
+  "problem": "Teams need a simple way to create, edit, and share documents with clear ownership and access control.",
+  "solution": "Built a React and Vite frontend with a Tiptap rich-text editor, an Express 5 and TypeScript backend, PostgreSQL persistence, and a Vercel deployment with a hosted Neon database.",
+  "highlights": "",
+  "features": [
+    "Create and rename documents",
+    "Rich-text editing with Tiptap",
+    "Import text files",
+    "Share documents with other users",
+    "Owner and collaborator access rules",
+    "PostgreSQL persistence",
+    "Vercel deployment with Neon"
+  ],
+  "tags": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tiptap",
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Neon",
+    "Vercel"
+  ],
+  "coverImage": "",
+  "images": [],
+  "githubUrl": "https://github.com/abdmohd2003/docs-ajaia",
+  "liveUrl": "#",
+  "githubRepo": "abdmohd2003/docs-ajaia",
+  "draft": false,
+  "featured": true,
+  "order": 7
+}
